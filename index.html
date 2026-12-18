@@ -2,7 +2,7 @@
 <!--
 维护方法：作品、证书、友链分别复制 works、certs、friends 数组一段并修改引号内容；静态双语改 data-zh、data-en，默认语言改 defaultLanguage。
 实习开关：showInternship = false 时隐藏，有真实实习后改为 true 并填写内容；友链开关：showFriends = false 时隐藏，补充真实友链后改为 true。作品开关：每个作品带 hidden 字段，true 隐藏、false 显示，当前启用 4 个、备用 21 个。
-根目录与 assets 清单：index.html、assets/resume-zh.pdf（中文简历）、assets/resume-en.pdf（英文简历）、assets/p.jpg。
+根目录与 assets 清单：index.html、works.html（下载中心页）、works-data.js（作品数据，主页与下载页共用）、assets/resume-zh.pdf（中文简历）、assets/resume-en.pdf（英文简历）、assets/p.jpg。
 第 n 个作品文件：works/wn.pdf（分析报告）、works/en.xlsx（数据底稿）、works/fpn.pdf（个人复盘）、works/covers/cn.jpg（封面）。当前共 4 个作品。
 友链头像：covers/fn.png；当前友链模块默认隐藏，添加真实信息后开启。
 上传时必须保持文件与相对目录结构；新增作品时同步更新本清单。
@@ -218,7 +218,15 @@
     .timeline-points { display: grid; gap: 8px; margin-top: 14px; padding-left: 18px; color: var(--text-secondary); }
     .timeline-points li::marker { color: var(--accent-primary); }
 
-    /* 作品 */
+    /* 作品：深色高亮区 */
+    #works.works-dark { background: var(--surface-dark); color: var(--text-on-dark); }
+    #works.works-dark .section-label { color: var(--text-on-dark); }
+    #works.works-dark .section-label::after { background: #47627A; }
+    #works.works-dark .section-title { color: var(--text-on-dark); }
+    #works.works-dark .section-intro { color: #E1E8EC; }
+    #works.works-dark .work-card { border-color: transparent; box-shadow: 0 12px 32px rgba(3, 16, 28, 0.35); }
+    #works.works-dark .works-more .button-secondary { background: transparent; color: var(--text-on-dark); border-color: #6E8394; }
+    #works.works-dark .works-more .button-secondary:hover { background: var(--surface-page); color: var(--accent-primary); border-color: var(--surface-page); }
     .works-grid { display: grid; gap: 24px; }
     .work-card {
       display: flex; flex-direction: column; min-width: 0; overflow: hidden;
@@ -486,12 +494,12 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/></svg>
               <span data-zh="下载简历 PDF" data-en="Download Résumé">下载简历 PDF</span>
             </a>
+            <a class="button button-primary" href="works.html" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/></svg>
+              <span data-zh="下载作品" data-en="Downloadable Works">下载作品</span>
+            </a>
             <a class="button button-secondary" href="#certificates">
               <span data-zh="专业证书" data-en="Credentials">专业证书</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
-            </a>
-            <a class="button button-secondary" href="#works">
-              <span data-zh="个人作品" data-en="Selected Works">个人作品</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
             </a>
             <a class="button button-secondary" href="#contact">
@@ -601,10 +609,10 @@
       </div>
     </section>
 
-    <section class="section" id="works" aria-labelledby="worksTitle">
+    <section class="section works-dark" id="works" aria-labelledby="worksTitle">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="section-label" data-zh="个人作品 / SELECTED WORKS" data-en="SELECTED WORKS / PORTFOLIO">个人作品 / SELECTED WORKS</p>
+          <p class="section-label" data-zh="下载作品 / SELECTED WORKS" data-en="DOWNLOADABLE WORKS / PORTFOLIO">下载作品 / SELECTED WORKS</p>
           <h2 class="section-title" id="worksTitle" data-zh="用作品证明分析能力" data-en="Evidence of analytical thinking">用作品证明分析能力</h2>
           <p class="section-intro" data-zh="四项独立研究覆盖电商平台、消费电子、休闲零食与游戏行业；每项均附分析报告、数据底稿与个人复盘。" data-en="Four independent studies spanning e-commerce, consumer electronics, snacks and gaming, each with a report, supporting workpapers and a retrospective.">四项独立研究覆盖电商平台、消费电子、休闲零食与游戏行业；每项均附分析报告、数据底稿与个人复盘。</p>
         </div>
@@ -770,109 +778,14 @@
   <noscript><p class="noscript">请启用 JavaScript 以显示作品、证书和双语切换。Please enable JavaScript to view works, credentials, and language switching.</p></noscript>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="works-data.js"></script>
   <script>
     "use strict";
 
     const showInternship = false; // 实习经历：false 隐藏；有真实经历后改为 true，并填写下方实习内容。
     const showFriends = true; // 友情链接：false 隐藏；true 显示。
 
-    /* ==================== 数据维护区：作品 ====================
-       添加新作品 = 复制花括号中的一整段（含末尾逗号）+ 修改引号内内容。
-       cover：封面路径，第 n 个作品填 works/covers/cn.jpg；留空 "" 显示内置封面。
-       title / titleEn：作品的中 / 英文标题；desc / descEn：一句话中 / 英文说明。
-       tags：标签数组，每项 zh 为中文、en 为英文，可增减。
-       files：多文件列表。文件放进 works/ 文件夹（命名自定，建议英文小写），再复制一段
-       { label: "按钮中文名", labelEn: "Button Name", path: "works/file-name.pdf" }，
-       填入按钮中英文名和文件路径即可；文件数量不限。files: [] 时显示“即将上传 / Coming soon”。
-       date：真实日期，格式 YYYY-MM-DD，用于自动倒序排列；dateLabel：卡片显示的日期占位。
-    ========================================================== */
-    const works = [
-      {
-        cover: "works/covers/c1.jpg",
-        title: "电商行业分析：拼多多、京东、阿里巴巴与美团",
-        titleEn: "E-commerce Industry Analysis: PDD, JD, Alibaba & Meituan",
-        desc: "围绕收入确认、利润与现金流差异及竞争投入，对四家平台进行横向比较，并以京东为例评估外卖与即时零售战略。",
-        descEn: "A cross-company analysis of revenue recognition, profit-to-cash-flow gaps and competitive investment, concluding with JD.com’s food-delivery and instant-retail strategy.",
-        tags: [{ zh: "行业研究", en: "Industry Research" }, { zh: "财务对比", en: "Financial Benchmarking" }, { zh: "现金流分析", en: "Cash Flow Analysis" }],
-        files: [
-          { label: "分析报告", labelEn: "Analysis Report", path: "works/w1.pdf" },
-          { label: "数据底稿", labelEn: "Data Workpapers", path: "works/e1.xlsx" },
-          { label: "个人复盘", labelEn: "Personal Retrospective", path: "works/fp1.pdf" }
-        ],
-        date: "2026-09-22",
-        dateLabel: "2026.09"
-      },
-      {
-        cover: "works/covers/c2.jpg",
-        title: "科森科技经营分析：低毛利增长的代价与止血路径",
-        titleEn: "Kersen Technology: The Cost of Low-Margin Growth",
-        desc: "拆解毛利率下滑、费用刚性、现金流与应收质量，并对标长盈精密和春秋电子，提出停止以利润换收入的情景测算与经营建议。",
-        descEn: "Analyzes margin compression, rigid expenses, cash flow and receivables against two peers, with scenario analysis supporting a shift away from profit-for-growth.",
-        tags: [{ zh: "经营分析", en: "Business Analysis" }, { zh: "同业对标", en: "Peer Benchmarking" }, { zh: "情景测算", en: "Scenario Analysis" }],
-        files: [
-          { label: "分析报告", labelEn: "Analysis Report", path: "works/w2.pdf" },
-          { label: "数据底稿", labelEn: "Data Workpapers", path: "works/e2.xlsx" },
-          { label: "个人复盘", labelEn: "Personal Retrospective", path: "works/fp2.pdf" }
-        ],
-        date: "2026-10-12",
-        dateLabel: "2026.10"
-      },
-      {
-        cover: "works/covers/c3.jpg",
-        title: "良品铺子经营分析：渠道换挡与反转验证",
-        titleEn: "Bestore: Channel Transition and Recovery Test",
-        desc: "对比三只松鼠与盐津铺子，拆解毛利、促销投入、门店收缩及净现比波动，并为“经营反转”判断设置后续证伪指标。",
-        descEn: "Benchmarks Bestore against two snack-food peers across margins, promotion, store contraction and cash conversion, with falsifiable indicators for the recovery thesis.",
-        tags: [{ zh: "财报分析", en: "Financial Analysis" }, { zh: "渠道分析", en: "Channel Analysis" }, { zh: "盈利质量", en: "Earnings Quality" }],
-        files: [
-          { label: "分析报告", labelEn: "Analysis Report", path: "works/w3.pdf" },
-          { label: "数据底稿", labelEn: "Data Workpapers", path: "works/e3.xlsx" },
-          { label: "个人复盘", labelEn: "Personal Retrospective", path: "works/fp3.pdf" }
-        ],
-        date: "2026-10-20",
-        dateLabel: "2026.10"
-      },
-      {
-        cover: "works/covers/c4.jpg",
-        title: "完美世界盈利能力分析：口径、业务与人员结构",
-        titleEn: "Perfect World: Profitability, Reporting and Organization",
-        desc: "对比吉比特与巨人网络，区分渠道分成口径和经营因素，拆解 2024 年亏损及资产下降，并检验管理费用与人员配置。",
-        descEn: "Separates reporting effects from operating issues through peer benchmarking, analyzing the 2024 loss, asset contraction, administrative costs and staffing.",
-        tags: [{ zh: "财报分析", en: "Financial Analysis" }, { zh: "利润拆解", en: "Profit Decomposition" }, { zh: "同业对标", en: "Peer Benchmarking" }],
-        files: [
-          { label: "分析报告", labelEn: "Analysis Report", path: "works/w4.pdf" },
-          { label: "数据底稿", labelEn: "Data Workpapers", path: "works/e4.xlsx" },
-          { label: "个人复盘", labelEn: "Personal Retrospective", path: "works/fp4.pdf" }
-        ],
-        date: "2026-11-02",
-        dateLabel: "2026.11"
-      },
-
-      /* ---- 备用占位（第 5~25 号，共 21 条，默认全部隐藏）----
-         启用一个 = 把 hidden 改为 false + 填 cover/title/desc/tags/files/date，
-         参考前面 4 个已启用作品；文件命名沿用 w5.pdf、e5.xlsx、fp5.pdf、c5.jpg。 */
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
-    ];
+    // 作品数据在 works-data.js 中统一维护，index.html 与 works.html 共用一份，新增作品只需改一处。
 
     /* ==================== 数据维护区：证书 ====================
        添加新证书 = 复制一段对象 + 修改引号内内容；数组会按现有顺序自动渲染。

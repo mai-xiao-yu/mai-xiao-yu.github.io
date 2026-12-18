@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="买晓宇的财务分析作品下载中心">
+  <meta name="theme-color" content="#082D4F">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23082D4F'/%3E%3Cpath d='M8 23v-8m8 8V8m8 15V11' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <title>下载作品｜买晓宇</title>
+  <style>
+    :root {
+      --primitive-navy: #082D4F;
+      --primitive-navy-deep: #052139;
+      --primitive-paper: #FAFAF8;
+      --primitive-ink: #17242D;
+      --primitive-slate: #52616B;
+      --primitive-line: #D9DEDF;
+      --accent-primary: var(--primitive-navy);
+      --radius-small: 3px;
+      --container: 900px;
+      --font-sans: "Aptos", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-serif: Georgia, "Songti SC", "STSong", "SimSun", serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--primitive-paper); color: var(--primitive-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    p, h1, h2 { margin: 0; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #356A92; outline-offset: 4px; }
+    .container { width: calc(100% - 40px); max-width: var(--container); margin-inline: auto; }
+
+    /* 顶栏 */
+    .topbar { border-bottom: 1px solid var(--primitive-line); background: var(--primitive-paper); }
+    .bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--accent-primary); }
+    .brand svg { width: 24px; height: 24px; }
+    .language-switch { display: flex; align-items: center; gap: 1px; }
+    .lang-option { min-width: 38px; min-height: 44px; padding: 8px 5px; border: 0; background: transparent; color: var(--primitive-slate); font-size: 13px; font-weight: 700; }
+    .lang-option:hover { color: var(--accent-primary); }
+    .lang-option.active { color: var(--accent-primary); }
+    .lang-divider { font-size: 12px; color: #7B878E; user-select: none; }
+
+    /* 标题横幅 */
+    .hero-band { background: var(--primitive-navy); color: var(--primitive-paper); padding: 52px 0 44px; }
+    .hero-band .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #C6D3DC; }
+    .hero-band h1 { margin-top: 14px; font-family: var(--font-serif); font-weight: 500; font-size: clamp(34px, 7vw, 50px); letter-spacing: -0.03em; line-height: 1.18; }
+    .hero-band .intro { max-width: 660px; margin-top: 14px; color: #E1E8EC; font-size: 15px; }
+
+    /* 作品：两列卡片网格 */
+    .works-list { display: grid; gap: 18px; padding: 36px 0 64px; }
+    .work-row { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px; border: 1px solid var(--primitive-line); border-radius: var(--radius-small); background: #fff; }
+    @media (min-width: 720px) { .works-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+    .work-row { transition: border-color 180ms ease-out, box-shadow 180ms ease-out; }
+    .work-row:hover { border-color: #AEBDC5; box-shadow: 0 12px 32px rgba(8, 45, 79, 0.08); }
+    .row-top { display: grid; gap: 8px; min-width: 0; }
+    .work-date { color: var(--primitive-slate); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+    .work-title { color: var(--accent-primary); font-family: var(--font-serif); font-weight: 500; font-size: 20px; line-height: 1.42; }
+    .work-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .work-tag { padding: 2px 9px; background: #EDF2F5; color: var(--accent-primary); border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .work-desc { flex: 1; color: var(--primitive-slate); font-size: 14px; line-height: 1.65; }
+    .file-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 2px; }
+    .file-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; color: var(--accent-primary); font-size: 13.5px; font-weight: 700; border-bottom: 1px solid #BCC8CE; transition: border-color 160ms ease-out, gap 160ms ease-out; }
+    .file-chip:hover { border-color: var(--accent-primary); gap: 9px; }
+    .file-chip svg { width: 15px; height: 15px; }
+    .file-sep { color: #BFCBD2; font-size: 12px; user-select: none; }
+    .zip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; padding: 10px 16px; border: 1px solid var(--primitive-navy); border-radius: var(--radius-small); background: var(--primitive-navy); color: var(--primitive-paper); font-size: 14px; font-weight: 600; transition: background-color 160ms ease-out; }
+    .zip-btn:hover { background: var(--primitive-navy-deep); }
+    .zip-btn svg { width: 17px; height: 17px; }
+    .soon { color: var(--primitive-slate); font-size: 14px; }
+
+    .page-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 20px 0 32px; border-top: 1px solid var(--primitive-line); color: var(--primitive-slate); font-size: 13px; }
+    .back-home { color: var(--accent-primary); font-weight: 700; }
+    .back-home:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .toast { position: fixed; z-index: 80; left: 50%; bottom: 24px; width: max-content; max-width: calc(100% - 40px); padding: 12px 18px; border-radius: var(--radius-small); background: var(--primitive-navy-deep); color: var(--primitive-paper); font-size: 14px; text-align: center; opacity: 0; visibility: hidden; transform: translate(-50%, 12px); transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 180ms; }
+    .toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container bar-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" stroke="currentColor" stroke-width="2"/><path d="M7 19V13M14 19V8M21 19V11" stroke="currentColor" stroke-width="2.5"/></svg>
+        <span data-t="brand">买晓宇｜下载作品</span>
+      </a>
+      <div class="language-switch" role="group" aria-label="语言切换">
+        <button class="lang-option active" type="button" data-lang="zh">中</button>
+        <span class="lang-divider" aria-hidden="true">/</span>
+        <button class="lang-option" type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="container">
+      <p class="kicker" data-t="kicker">SELECTED WORKS · DOWNLOAD</p>
+      <h1 data-t="title">下载作品</h1>
+      <p class="intro" data-t="intro">所有公开的作品分析材料集中在此：每份作品包含分析报告、数据底稿与个人复盘，可逐个下载，也可一键打包。</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="works-list" id="worksList" aria-live="polite"></div>
+    <footer class="page-foot">
+      <span data-t="foot">© 买晓宇。保留所有权利。</span>
+      <a class="back-home" href="index.html" data-t="back">← 返回主页</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="works-data.js"></script>
+  <script>
+    "use strict";
+
+    /* 与主页共用 localStorage 键：语言只选一次，两页互通 */
+    const storageKey = "portfolio-language";
+    const T = {
+      zh: {
+        brand: "买晓宇｜下载作品",
+        kicker: "SELECTED WORKS · DOWNLOAD",
+        title: "下载作品",
+        intro: "所有公开的作品分析材料集中在此：每份作品包含分析报告、数据底稿与个人复盘，可逐个下载，也可一键打包。",
+        download: "下载",
+        zip: "一键下载（{n} 个文件）",
+        packing: "正在打包，请稍候…",
+        done: "打包完成，开始下载",
+        partial: "部分文件未打包：",
+        allFail: "所有文件都获取失败，请确认文件已上传",
+        libFail: "打包组件加载失败，请逐个下载",
+        soon: "即将上传",
+        back: "← 返回主页",
+        foot: "© 买晓宇。保留所有权利。"
+      },
+      en: {
+        brand: "Xiaoyu Mai | Downloadable Works",
+        kicker: "SELECTED WORKS · DOWNLOAD",
+        title: "Downloadable Works",
+        intro: "All published analytical materials in one place: each work includes an analysis report, data workpapers and a personal retrospective. Download files individually or pack them in one click.",
+        download: "Download",
+        zip: "Download all ({n} files)",
+        packing: "Packing files, please wait…",
+        done: "Packed. Download starting.",
+        partial: "Some files skipped: ",
+        allFail: "All files failed to load. Please confirm they are uploaded.",
+        libFail: "Packing library failed to load. Please download individually.",
+        soon: "Coming soon",
+        back: "← Back to homepage",
+        foot: "© Xiaoyu Mai. All rights reserved."
+      }
+    };
+
+    let lang = "zh";
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved === "zh" || saved === "en") lang = saved;
+    } catch (error) { /* 本地预览时静默，保持默认中文 */ }
+
+    const t = key => T[lang][key];
+    const worksList = document.getElementById("worksList");
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(message) {
+      window.clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 3200);
+    }
+
+    function sanitizeFilename(name) {
+      return name.replace(/[\\/:*?"<>|]/g, "-").slice(0, 80);
+    }
+
+    function downloadIcon() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/></svg>';
+    }
+
+    async function downloadAllFiles(work) {
+      if (typeof JSZip === "undefined") { showToast(t("libFail")); return; }
+      showToast(t("packing"));
+      const zip = new JSZip();
+      const failed = [];
+      for (const file of work.files) {
+        try {
+          const response = await fetch(file.path);
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          zip.file(file.path.split("/").pop(), await response.blob());
+        } catch (error) { failed.push(lang === "zh" ? file.label : file.labelEn); }
+      }
+      if (failed.length === work.files.length) { showToast(t("allFail")); return; }
+      const content = await zip.generateAsync({ type: "blob" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(content);
+      link.download = sanitizeFilename(lang === "zh" ? work.title : work.titleEn) + ".zip";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(link.href);
+      showToast(failed.length === 0 ? t("done") : t("partial") + failed.join(lang === "zh" ? "、" : ", "));
+    }
+
+    function render() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.title = lang === "zh" ? "下载作品｜买晓宇" : "Downloadable Works | Xiaoyu Mai";
+      document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+      document.querySelectorAll(".lang-option").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const visible = works.filter(w => !w.hidden).sort((a, b) => new Date(b.date) - new Date(a.date));
+      worksList.replaceChildren();
+      visible.forEach(work => {
+        const row = document.createElement("article");
+        row.className = "work-row";
+
+        /* 卡片头：日期 + 标题 + 标签 */
+        const top = document.createElement("div");
+        top.className = "row-top";
+        const date = document.createElement("span");
+        date.className = "work-date";
+        date.textContent = work.dateLabel || work.date.slice(0, 7).replace("-", ".");
+        const h2 = document.createElement("h2");
+        h2.className = "work-title";
+        h2.textContent = lang === "zh" ? work.title : work.titleEn;
+        const tags = document.createElement("div");
+        tags.className = "work-tags";
+        work.tags.forEach(tag => {
+          const span = document.createElement("span");
+          span.className = "work-tag";
+          span.textContent = lang === "zh" ? tag.zh : tag.en;
+          tags.appendChild(span);
+        });
+        top.append(date, h2, tags);
+        row.appendChild(top);
+
+        /* 第二行：一句话说明 */
+        const desc = document.createElement("p");
+        desc.className = "work-desc";
+        desc.textContent = lang === "zh" ? work.desc : work.descEn;
+        row.appendChild(desc);
+
+        /* 第三行：文件下载链接 */
+        if (Array.isArray(work.files) && work.files.length > 0) {
+          const fileLine = document.createElement("div");
+          fileLine.className = "file-line";
+          work.files.forEach((file, i) => {
+            if (i > 0) {
+              const sep = document.createElement("span");
+              sep.className = "file-sep";
+              sep.textContent = "/";
+              sep.setAttribute("aria-hidden", "true");
+              fileLine.appendChild(sep);
+            }
+            const chip = document.createElement("a");
+            chip.className = "file-chip";
+            chip.href = file.path;
+            chip.setAttribute("download", "");
+            chip.target = "_blank";
+            chip.rel = "noopener noreferrer";
+            chip.innerHTML = downloadIcon() + "<span></span>";
+            chip.lastElementChild.textContent = lang === "zh" ? file.label : file.labelEn;
+            fileLine.appendChild(chip);
+          });
+          row.appendChild(fileLine);
+
+          const zipBtn = document.createElement("button");
+          zipBtn.className = "zip-btn";
+          zipBtn.type = "button";
+          zipBtn.innerHTML = downloadIcon() + "<span></span>";
+          zipBtn.lastElementChild.textContent = t("zip").replace("{n}", work.files.length);
+          zipBtn.addEventListener("click", () => downloadAllFiles(work));
+          row.appendChild(zipBtn);
+        } else {
+          const soon = document.createElement("p");
+          soon.className = "soon";
+          soon.textContent = t("soon");
+          row.appendChild(soon);
+        }
+        worksList.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll(".lang-option").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        try { localStorage.setItem(storageKey, lang); } catch (error) { /* 忽略 */ }
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

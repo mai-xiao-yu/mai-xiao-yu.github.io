@@ -1,0 +1,107 @@
+/*
+  作品数据维护文件：同时被 index.html（主页作品区）与 works.html（下载中心页）引用。
+  添加 / 修改作品只需在本文件维护一次，两个页面自动同步。
+  维护方法：复制花括号中的一整段（含末尾逗号）+ 修改引号内容；
+  hidden: true 隐藏、false 显示；files 留空 [] 时显示"即将上传"。
+  各文件命名约定：works/wn.pdf（分析报告）、works/en.xlsx（数据底稿）、
+  works/fpn.pdf（个人复盘）、works/covers/cn.jpg（封面）。
+*/
+"use strict";
+
+    /* ==================== 数据维护区：作品 ====================
+       添加新作品 = 复制花括号中的一整段（含末尾逗号）+ 修改引号内内容。
+       cover：封面路径，第 n 个作品填 works/covers/cn.jpg；留空 "" 显示内置封面。
+       title / titleEn：作品的中 / 英文标题；desc / descEn：一句话中 / 英文说明。
+       tags：标签数组，每项 zh 为中文、en 为英文，可增减。
+       files：多文件列表。文件放进 works/ 文件夹（命名自定，建议英文小写），再复制一段
+       { label: "按钮中文名", labelEn: "Button Name", path: "works/file-name.pdf" }，
+       填入按钮中英文名和文件路径即可；文件数量不限。files: [] 时显示“即将上传 / Coming soon”。
+       date：真实日期，格式 YYYY-MM-DD，用于自动倒序排列；dateLabel：卡片显示的日期占位。
+    ========================================================== */
+    const works = [
+      {
+        cover: "works/covers/c1.jpg",
+        title: "电商行业分析：拼多多、京东、阿里巴巴与美团",
+        titleEn: "E-commerce Industry Analysis: PDD, JD, Alibaba & Meituan",
+        desc: "围绕收入确认、利润与现金流差异及竞争投入，对四家平台进行横向比较，并以京东为例评估外卖与即时零售战略。",
+        descEn: "A cross-company analysis of revenue recognition, profit-to-cash-flow gaps and competitive investment, concluding with JD.com’s food-delivery and instant-retail strategy.",
+        tags: [{ zh: "行业研究", en: "Industry Research" }, { zh: "财务对比", en: "Financial Benchmarking" }, { zh: "现金流分析", en: "Cash Flow Analysis" }],
+        files: [
+          { label: "分析报告", labelEn: "Analysis Report", path: "works/w1.pdf" },
+          { label: "数据底稿", labelEn: "Data Workpapers", path: "works/e1.xlsx" },
+          { label: "个人复盘", labelEn: "Personal Retrospective", path: "works/fp1.pdf" }
+        ],
+        date: "2026-09-22",
+        dateLabel: "2026.09"
+      },
+      {
+        cover: "works/covers/c2.jpg",
+        title: "科森科技经营分析：低毛利增长的代价与止血路径",
+        titleEn: "Kersen Technology: The Cost of Low-Margin Growth",
+        desc: "拆解毛利率下滑、费用刚性、现金流与应收质量，并对标长盈精密和春秋电子，提出停止以利润换收入的情景测算与经营建议。",
+        descEn: "Analyzes margin compression, rigid expenses, cash flow and receivables against two peers, with scenario analysis supporting a shift away from profit-for-growth.",
+        tags: [{ zh: "经营分析", en: "Business Analysis" }, { zh: "同业对标", en: "Peer Benchmarking" }, { zh: "情景测算", en: "Scenario Analysis" }],
+        files: [
+          { label: "分析报告", labelEn: "Analysis Report", path: "works/w2.pdf" },
+          { label: "数据底稿", labelEn: "Data Workpapers", path: "works/e2.xlsx" },
+          { label: "个人复盘", labelEn: "Personal Retrospective", path: "works/fp2.pdf" }
+        ],
+        date: "2026-10-12",
+        dateLabel: "2026.10"
+      },
+      {
+        cover: "works/covers/c3.jpg",
+        title: "良品铺子经营分析：渠道换挡与反转验证",
+        titleEn: "Bestore: Channel Transition and Recovery Test",
+        desc: "对比三只松鼠与盐津铺子，拆解毛利、促销投入、门店收缩及净现比波动，并为“经营反转”判断设置后续证伪指标。",
+        descEn: "Benchmarks Bestore against two snack-food peers across margins, promotion, store contraction and cash conversion, with falsifiable indicators for the recovery thesis.",
+        tags: [{ zh: "财报分析", en: "Financial Analysis" }, { zh: "渠道分析", en: "Channel Analysis" }, { zh: "盈利质量", en: "Earnings Quality" }],
+        files: [
+          { label: "分析报告", labelEn: "Analysis Report", path: "works/w3.pdf" },
+          { label: "数据底稿", labelEn: "Data Workpapers", path: "works/e3.xlsx" },
+          { label: "个人复盘", labelEn: "Personal Retrospective", path: "works/fp3.pdf" }
+        ],
+        date: "2026-10-20",
+        dateLabel: "2026.10"
+      },
+      {
+        cover: "works/covers/c4.jpg",
+        title: "完美世界盈利能力分析：口径、业务与人员结构",
+        titleEn: "Perfect World: Profitability, Reporting and Organization",
+        desc: "对比吉比特与巨人网络，区分渠道分成口径和经营因素，拆解 2024 年亏损及资产下降，并检验管理费用与人员配置。",
+        descEn: "Separates reporting effects from operating issues through peer benchmarking, analyzing the 2024 loss, asset contraction, administrative costs and staffing.",
+        tags: [{ zh: "财报分析", en: "Financial Analysis" }, { zh: "利润拆解", en: "Profit Decomposition" }, { zh: "同业对标", en: "Peer Benchmarking" }],
+        files: [
+          { label: "分析报告", labelEn: "Analysis Report", path: "works/w4.pdf" },
+          { label: "数据底稿", labelEn: "Data Workpapers", path: "works/e4.xlsx" },
+          { label: "个人复盘", labelEn: "Personal Retrospective", path: "works/fp4.pdf" }
+        ],
+        date: "2026-11-02",
+        dateLabel: "2026.11"
+      },
+
+      /* ---- 备用占位（第 5~25 号，共 21 条，默认全部隐藏）----
+         启用一个 = 把 hidden 改为 false + 填 cover/title/desc/tags/files/date，
+         参考前面 4 个已启用作品；文件命名沿用 w5.pdf、e5.xlsx、fp5.pdf、c5.jpg。 */
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+      { hidden: true, cover: "", title: "[作品标题]", titleEn: "[Title]", desc: "[一句话说明]", descEn: "[One sentence]", tags: [{ zh: "标签", en: "Tag" }], files: [], date: "2099-01-01", dateLabel: "[20XX.XX]" },
+    ];
