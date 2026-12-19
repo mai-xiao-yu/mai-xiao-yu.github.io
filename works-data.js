@@ -22,7 +22,7 @@
       {
         cover: "works/covers/c1.jpg",
         title: "电商行业分析：拼多多、京东、阿里巴巴与美团",
-        titleEn: "E-commerce Industry Analysis: PDD, JD, Alibaba & Meituan",
+        titleEn: "E-commerce Industry Analysis: PDD, JD.com, Alibaba & Meituan",
         desc: "围绕收入确认、利润与现金流差异及竞争投入，对四家平台进行横向比较，并以京东为例评估外卖与即时零售战略。",
         descEn: "A cross-company analysis of revenue recognition, profit-to-cash-flow gaps and competitive investment, concluding with JD.com’s food-delivery and instant-retail strategy.",
         tags: [{ zh: "行业研究", en: "Industry Research" }, { zh: "财务对比", en: "Financial Benchmarking" }, { zh: "现金流分析", en: "Cash Flow Analysis" }],
@@ -52,7 +52,7 @@
       {
         cover: "works/covers/c3.jpg",
         title: "良品铺子经营分析：渠道换挡与反转验证",
-        titleEn: "Bestore: Channel Transition and Recovery Test",
+        titleEn: "Bestore: Channel Transformation and Recovery Analysis",
         desc: "对比三只松鼠与盐津铺子，拆解毛利、促销投入、门店收缩及净现比波动，并为“经营反转”判断设置后续证伪指标。",
         descEn: "Benchmarks Bestore against two snack-food peers across margins, promotion, store contraction and cash conversion, with falsifiable indicators for the recovery thesis.",
         tags: [{ zh: "财报分析", en: "Financial Analysis" }, { zh: "渠道分析", en: "Channel Analysis" }, { zh: "盈利质量", en: "Earnings Quality" }],
@@ -67,7 +67,7 @@
       {
         cover: "works/covers/c4.jpg",
         title: "完美世界盈利能力分析：口径、业务与人员结构",
-        titleEn: "Perfect World: Profitability, Reporting and Organization",
+        titleEn: "Perfect World: Profitability, Financial Reporting & Organizational Structure",
         desc: "对比吉比特与巨人网络，区分渠道分成口径和经营因素，拆解 2024 年亏损及资产下降，并检验管理费用与人员配置。",
         descEn: "Separates reporting effects from operating issues through peer benchmarking, analyzing the 2024 loss, asset contraction, administrative costs and staffing.",
         tags: [{ zh: "财报分析", en: "Financial Analysis" }, { zh: "利润拆解", en: "Profit Decomposition" }, { zh: "同业对标", en: "Peer Benchmarking" }],
